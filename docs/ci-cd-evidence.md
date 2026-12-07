@@ -41,3 +41,4 @@ The workflow is `.github/workflows/ci.yml`.
 1. Open the repository on GitHub and click the **Actions** tab.
 2. Each row is one run. Click a run, then the **test** job, to see every step and its output, including the coverage table.
 3. Pull requests show the same result under **Checks** at the bottom of the conversation tab.
+4. Screenshots of a passing run are in `docs/images/`: `ci-green-run.png` (the green run) and `ci-coverage-table.png` (the coverage table from the "Contract and search tests, with coverage" step).
