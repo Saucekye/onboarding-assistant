@@ -11,7 +11,7 @@ Measured on the final code of the Alpha release plus the Unit 8 additions. Comma
 | Search quality on our 20 questions | 15 of 16 answerable questions find the expected passage; 12 of 12 direct questions | `python -m scripts.run_test_questions` |
 | End to end with a real AI provider | 15 of 16 answered with the correct citation; 4 of 4 unsupported questions got HR guidance | `python -m scripts.run_end_to_end` (server running, provider set) |
 | Response time, our own code | Median 1.5 to 1.7 ms and 95th percentile 1.9 to 2.2 ms across two runs of 200 requests each (test mode, no failures) | `python -m scripts.benchmark` |
-| Response time, with a real AI provider | 1.2 to 2.9 seconds per question (target 10 s, hard deadline 15 s) | `alpha-results.md` |
+| Response time, with a real AI provider | 1.2 to 2.9 seconds per question (target 10 s; the server stops waiting at 15 s, and the page gives up at 20 s) | `alpha-results.md` |
 | Sensitive data in logs | None. Logs hold only result type, status, source count, and milliseconds. | Read `app/main.py` |
 
 The benchmark runs in one process in test mode, so it measures validation, search, and response building. It says nothing about the AI provider, which accounts for nearly all of the time users wait.
@@ -41,7 +41,7 @@ The lowest coverage is in the one file that talks to an outside service. It is a
 
 | Item | Impact | Planned fix |
 | --- | --- | --- |
-| Limits (1,000 characters, 3 sources, 20 s timeout) are copied between the server and the page | They can drift apart without any test noticing | Add a test that compares the page's constants with the server's |
+| Limits (1,000 characters, 3 sources, 20 s page timeout; the server's own deadline is 15 s) are copied between the server and the page | They can drift apart without any test noticing | Add a test that compares the page's constants with the server's |
 | No automated test of the page's JavaScript | Response handling in the browser is checked by hand | A browser smoke test in CI that clicks the example topics |
 | `app/ai_adapter.py` provider code at 62% coverage | A provider API change could break answers unnoticed | Tests with a mocked HTTP client |
 | Hand-maintained synonym list; question T13 ("vacation") still misses | Reworded questions can get HR guidance even when an answer exists | Test with more plainly worded questions and extend the list from results; consider semantic search later |

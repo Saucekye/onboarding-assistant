@@ -56,10 +56,10 @@ Every response, success or error, has the same three fields and the header `Cach
 | `input_error` | 413 | Body larger than 16 KiB |
 | `input_error` | 415 | `Content-Type` is not `application/json` |
 | `input_error` | 422 | Wrong fields, empty question, over 1,000 characters, or personal information detected |
-| `service_error` | 500 | Unexpected server failure |
+| `service_error` | 500 | Unexpected server failure, or the 15-second deadline ran out in our own search step before the AI was called |
 | `service_error` | 502 | The AI's reply was malformed, uncited, or cited a passage that was not retrieved |
-| `service_error` | 503 | The AI provider is not configured (missing or unknown provider, model, or key), rejected the request (for example a bad key, HTTP 401), or could not be reached |
-| `service_error` | 504 | The 15-second deadline passed |
+| `service_error` | 503 | The search database is missing or cannot be read, or the AI provider is not configured (missing or unknown provider, model, or key), rejected the request (for example a bad key, HTTP 401), or could not be reached |
+| `service_error` | 504 | The AI call did not finish within the 15-second deadline |
 
 ### Timing
 

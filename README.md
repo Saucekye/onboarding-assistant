@@ -158,7 +158,7 @@ python -m scripts.benchmark
 | --- | --- |
 | Ceth Solwazi (Integration Lead) | Starter application and API server, search and synonym handling, AI provider integration and its feasibility check (SP-1), GitHub Actions pipeline, 20-question test and results documentation, written peer review of pull request #2 |
 | Alex Luna | Web interface (`static/index.html`, `static/app.js`), expanded to all five HR documents in pull request #2; reviewed pull request #3 |
-| Medlina Kanu | Testing and review of the search module, including finding the passage-ordering bug fixed in pull request #3; Unit 6 risk and impact statement |
+| Medlina Kanu (Lead Architect) | Wrote the five HR documents (HR-01 to HR-05) and the 20 test questions; suggested the synonym fix and found the passage-ordering bug, both fixed in pull request [#3](https://github.com/Saucekye/onboarding-assistant/pull/3); reviewed pull requests [#1](https://github.com/Saucekye/onboarding-assistant/pull/1) and [#2](https://github.com/Saucekye/onboarding-assistant/pull/2). |
 
 Commit history and pull request reviews on GitHub show each member's work in detail.
 

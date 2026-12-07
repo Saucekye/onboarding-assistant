@@ -18,7 +18,7 @@ Questions can be up to 1,000 characters. Plain, specific questions work best, fo
 | You see | What it means | What to do |
 | --- | --- | --- |
 | An answer with sources | The documents cover your question. | Read the quoted passages to confirm the details. |
-| "The available documents do not answer this question. Please contact HR." | The assistant did not find a passage that answers you, so it will not guess. | Contact HR, or try rewording with the words an HR document might use (for example, "paid time off" rather than "vacation"). |
+| "The available documents do not answer this question. Please contact HR." | The assistant is designed to refer unsupported questions to HR, but AI answers can still be wrong. Check the sources. | Contact HR, or try rewording with the words an HR document might use (for example, "paid time off" rather than "vacation"). |
 | A message about personal information | Your question looked like it contained an email address, phone number, or Social Security number. | Remove it and ask again. The assistant never needs these details. |
 | "Please use 1,000 characters or fewer." | The question is too long. | Shorten it. |
 | "We couldn't get an answer. Please try again." | A temporary problem on the server or with the AI service. | Wait a moment and try again. If it keeps happening, tell the person who runs the assistant. |
